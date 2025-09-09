@@ -77,13 +77,9 @@ var heo = {
     },
 
     tagPageActive: function() {
-        alert("tagPageActive 函数被调用！");
-        console.log("=== tagPageActive 函数被调用 ===");
         var e = window.location.pathname;
-        console.log("当前路径:", e);
         if (/\/tags\/.*?/.test(e = decodeURIComponent(e))) {
             var t = e.split("/")[2];
-            console.log("标签页面激活，标签slug:", t);
             // 处理所有导航栏
             document.querySelectorAll(".category-bar").forEach(function(navBar) {
                 if (navBar) {
