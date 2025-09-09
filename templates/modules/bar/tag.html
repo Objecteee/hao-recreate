@@ -1,0 +1,19 @@
+<!-- 目录条 -->
+<div id="category-bar" class="category-bar">
+    <div class="category-bar-items" id="category-bar-items">
+        <div class="category-bar-item" id="category-bar-home">
+            <a href="/">首页</a>
+        </div>
+
+        <th:block th:with="tags = ${tagFinder.listAll()}">
+
+            <div class="category-bar-item"
+                 th:each="tagItem : ${tags}"
+                 th:classappend="${tag != null && tag.metadata.name == tagItem.metadata.name} ? ' select'"
+                 th:id="${tagItem.spec.slug}">
+                <a th:href="@{${tagItem.status.permalink}}" th:text="${tagItem.spec.displayName}"></a>
+            </div>
+
+        </th:block>
+    </div>
+</div>

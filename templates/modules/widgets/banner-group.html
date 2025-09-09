@@ -1,0 +1,390 @@
+<div id="bannerGroup">
+    <!-- 轮播图容器 -->
+    <div class="banner-carousel">
+        <div class="carousel-container" th:with="banners = ${theme.config.top.BannerLeft.banners}">
+            <!-- 轮播图列表 -->
+            <div class="carousel-slides" th:if="${not #lists.isEmpty(banners)}">
+                <div class="carousel-slide active" 
+                     th:each="banner, iterStat : ${banners}" 
+                     th:style="'background-image: url(' + ${banner.imageUrl} + ')'">
+                    
+                    <!-- 轮播图内容 -->
+                    <div class="carousel-content">
+                        <div class="carousel-title" th:if="${not #strings.isEmpty(banner.title)}">
+                            <h3 th:utext="${banner.title}"></h3>
+                        </div>
+                    </div>
+                    
+                    <!-- 轮播图链接 -->
+                    <a th:href="${banner.link}" class="carousel-link" th:if="${not #strings.isEmpty(banner.link)}"></a>
+                </div>
+            </div>
+            <div class="carousel-subtitle" th:if="${not #strings.isEmpty(banner.subtitle)}">
+                <p th:utext="${banner.subtitle}"></p>
+            </div>
+            
+            <!-- 轮播图指示器 -->
+            <div class="carousel-indicators" th:if="${not #lists.isEmpty(banners)}">
+                <span class="indicator active" 
+                      th:each="banner, iterStat : ${banners}" 
+                      th:onclick="'goToSlide(' + ${iterStat.index} + ')'"></span>
+            </div>
+                        
+            <!-- 轮播图控制按钮 -->
+            <div class="carousel-controls" th:if="${not #lists.isEmpty(banners)}">
+                <button class="carousel-control prev" onclick="prevSlide()">‹</button>
+                <button class="carousel-control next" onclick="nextSlide()">›</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 轮播图样式 -->
+    <style>
+        /* 父容器布局 */
+        #recent-post-top {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: flex-start !important;
+            gap: 20px !important;
+        }
+        
+        /* 全局保护 bannerGroup */
+        #bannerGroup {
+            width: 47% !important;
+            min-width: 47% !important;
+            max-width: 47% !important;
+            overflow: visible !important;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            flex: 1 !important;
+        }
+        
+        .banner-carousel {
+            width: 100%;
+            height: 353px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            /* 确保在所有屏幕尺寸下都显示 */
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+        
+        /* 响应式保护 - 确保小屏幕下也显示 */
+        @media screen and (max-width: 768px) {
+            #bannerGroup {
+                width: 47% !important;
+                min-width: 47% !important;
+                max-width: 47% !important;
+                overflow: visible !important;
+            }
+            
+            .banner-carousel {
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                width: 100% !important;
+                height: 250px !important;
+            }
+            
+            .carousel-title h3 {
+                font-size: 20px !important;
+            }
+            
+            .carousel-subtitle p {
+                font-size: 14px !important;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            #bannerGroup {
+                width: 50% !important;
+                min-width: 50% !important;
+                max-width: 50% !important;
+                overflow: visible !important;
+            }
+            
+            .banner-carousel {
+                height: 200px !important;
+            }
+            
+            .carousel-title h3 {
+                font-size: 18px !important;
+            }
+            
+            .carousel-subtitle p {
+                font-size: 12px !important;
+            }
+        }
+        
+        .carousel-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .carousel-slides {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+            display: flex;
+            align-items: flex-end;
+            padding: 30px;
+            box-sizing: border-box;
+            z-index: 1;
+        }
+        
+        .carousel-slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+        
+        .carousel-content {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            z-index: 3;
+            position: relative;
+        }
+        
+        .carousel-title h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+            color: white;
+        }
+        
+        .carousel-subtitle p {
+            font-size: 16px;
+            margin: 0;
+            opacity: 0.9;
+        }
+        
+        .carousel-link {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+        
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 4;
+        }
+        
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .indicator.active {
+            background: white;
+        }
+        
+        .carousel-controls {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            box-sizing: border-box;
+            z-index: 4;
+        }
+        
+        .carousel-control {
+            background: rgba(0, 0, 0, 0.3);
+            border: none;
+            color: white;
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .carousel-control:hover {
+            background: rgba(0, 0, 0, 0.6);
+        }
+        
+        /* 暗色主题适配 */
+        [data-theme="dark"] .banner-carousel {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* 确保top-group组件也有正确的布局 */
+        #recent-post-top > div:last-child {
+            flex: 1 !important;
+            width: 50% !important;
+            min-width: 50% !important;
+            max-width: 50% !important;
+        }
+
+        /* 📱 手机端改为上下排列：bannerGroup 在上，topGroup 在下，两者都 100% */
+        @media screen and (max-width: 767px) {
+          #recent-post-top {
+            flex-direction: column !important;
+          }
+
+          #bannerGroup,
+          #recent-post-top > div:last-child {
+            width: 100% !important;
+            min-width: 100% !important;
+            max-width: 100% !important;
+          }
+        }
+    </style>
+    
+    
+    <!-- 轮播图脚本 -->
+    <script>
+        // 防止重复初始化
+        if (typeof window.bannerGroupInitialized === 'undefined') {
+            window.bannerGroupInitialized = true;
+            
+            // 轮播图功能
+            let currentSlide = 0;
+            let slideInterval;
+            
+            function showSlide(index) {
+                const slides = document.querySelectorAll('.carousel-slide');
+                const indicators = document.querySelectorAll('.indicator');
+                
+                if (slides.length === 0) return;
+                
+                // 隐藏所有轮播图
+                slides.forEach(slide => {
+                    slide.classList.remove('active');
+                });
+                
+                indicators.forEach(indicator => {
+                    indicator.classList.remove('active');
+                });
+                
+                // 显示当前轮播图
+                if (slides[index]) {
+                    slides[index].classList.add('active');
+                    if (indicators[index]) {
+                        indicators[index].classList.add('active');
+                    }
+                    currentSlide = index;
+                }
+            }
+            
+            function nextSlide() {
+                const slides = document.querySelectorAll('.carousel-slide');
+                if (slides.length === 0) return;
+                
+                let next = (currentSlide + 1) % slides.length;
+                showSlide(next);
+            }
+            
+            function prevSlide() {
+                const slides = document.querySelectorAll('.carousel-slide');
+                if (slides.length === 0) return;
+                
+                let prev = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(prev);
+            }
+            
+            function goToSlide(index) {
+                showSlide(index);
+            }
+            
+            function startAutoPlay() {
+                if (slideInterval) {
+                    clearInterval(slideInterval);
+                }
+                slideInterval = setInterval(nextSlide, 4000);
+            }
+            
+            function stopAutoPlay() {
+                if (slideInterval) {
+                    clearInterval(slideInterval);
+                }
+            }
+            
+            // 初始化轮播图
+            function initCarousel() {
+                const slides = document.querySelectorAll('.carousel-slide');
+                const indicators = document.querySelectorAll('.indicator');
+                
+                console.log('Initializing carousel with', slides.length, 'slides');
+                
+                if (slides.length > 0) {
+                    // 确保第一张图片显示
+                    showSlide(0);
+                    startAutoPlay();
+                    
+                    // 鼠标悬停时暂停自动播放
+                    const carousel = document.querySelector('.banner-carousel');
+                    if (carousel) {
+                        carousel.addEventListener('mouseenter', stopAutoPlay);
+                        carousel.addEventListener('mouseleave', startAutoPlay);
+                    }
+                    
+                    console.log('Carousel initialized successfully');
+                }
+            }
+            
+            // 页面加载完成后初始化
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initCarousel);
+            } else {
+                initCarousel();
+            }
+            
+            // 确保全局函数可用
+            window.goToSlide = goToSlide;
+            window.prevSlide = prevSlide;
+            window.nextSlide = nextSlide;
+            
+            // 调试信息
+            console.log('BannerGroup initialized');
+            console.log('BannerGroup element:', document.getElementById('bannerGroup'));
+            console.log('BannerGroup computed style:', window.getComputedStyle(document.getElementById('bannerGroup')));
+            
+            // 检查是否有CSS冲突
+            const bannerGroup = document.getElementById('bannerGroup');
+            if (bannerGroup) {
+                const computedStyle = window.getComputedStyle(bannerGroup);
+                console.log('BannerGroup display:', computedStyle.display);
+                console.log('BannerGroup visibility:', computedStyle.visibility);
+                console.log('BannerGroup opacity:', computedStyle.opacity);
+                console.log('BannerGroup width:', computedStyle.width);
+                console.log('BannerGroup height:', computedStyle.height);
+            }
+        }
+    </script>
+</div>

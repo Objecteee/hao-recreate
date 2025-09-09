@@ -1,0 +1,138 @@
+<!-- 推荐文章 -->
+<div class="topGroup" id="topGroup"
+     th:with='topGroupPosts = ${postFinder.list(1,6)},
+    postRandomImg=${#strings.contains(theme.config.layout.postRandomImg,"?") ? theme.config.layout.postRandomImg+"&" : theme.config.layout.postRandomImg+"?"}'>
+    <div class="recent-post-group">
+        <div class="recent-post-item" th:each="post,iter : ${topGroupPosts}"
+             th:if="${#strings.equals(theme.config.top.BannerRight.recommendPost, 'latest')}">
+
+            <div class="post_cover" th:classappend="${iter.index % 2 == 0 ? 'left_radius' : 'right_radius'}">
+                <a th:href="@{${post.status.permalink}}" th:title="${post.spec.title}">
+                    <span class="recent-post-top-text"
+                          th:attr="onclick='pjax.loadUrl(\''+ @{${post.status.permalink}} +'\')'">荐</span>
+                    <img class="post_bg"
+                         th:with=' img = ${#strings.isEmpty(post.spec.cover) ? postRandomImg+post.spec.title : thumbnail.gen(post.spec.cover, "s")}'
+                         th:alt="${post.spec.title}" th:src="${isLazyload ? loadingImg : img}"
+                         th:data-lazy-src="${ isLazyload ? img : ''}" />
+                </a>
+            </div>
+            <div class="recent-post-info">
+                <a class="article-title" th:href="@{${post.status.permalink}}" th:text="${post.spec.title}"
+                   th:title="${post.spec.title}">
+                </a>
+            </div>
+        </div>
+        <!-- 自定义的文章右上角的推荐文章 -->
+        <div class="recent-post-item" th:each="cuscomPost,iter : ${theme.config.top.BannerRight.recommendPostCustom}"
+             th:if="${#strings.equals(theme.config.top.BannerRight.recommendPost, 'custom') && not #strings.isEmpty(cuscomPost.post) }">
+            <th:block th:with="post = ${postFinder.getByName(cuscomPost.post)}">
+                <div class="post_cover" th:classappend="${iter.index % 2 == 0 ? 'left_radius' : 'right_radius'}">
+                    <a th:href="@{${post.status.permalink}}" th:title="${post.spec.title}">
+                        <span class="recent-post-top-text"
+                              th:attr="onclick='pjax.loadUrl(\''+ @{${post.status.permalink}} +'\')'">荐</span>
+                        <img class="post_bg"
+                             th:with='img = ${#strings.isEmpty(post.spec.cover) ? postRandomImg+post.spec.title : thumbnail.gen(post.spec.cover, "s")}'
+                             th:alt="${post.spec.title}" th:src="${isLazyload ? loadingImg : img}"
+                             th:data-lazy-src="${ isLazyload ? img : ''}" />
+                    </a>
+                </div>
+                <div class="recent-post-info">
+                    <a class="article-title" th:href="@{${post.status.permalink}}" th:text="${post.spec.title}"
+                       th:title="${post.spec.title}">
+                    </a>
+                </div>
+            </th:block>
+        </div>
+    </div>
+
+    <!-- 今日推荐 - 默认隐藏，确保推荐文章优先显示 -->
+    <div class="todayCard" id="todayCard" 
+         th:if="${theme.config.top.BannerRight.todayRecommend}"
+         style="display: none !important;"
+         th:attr="onclick='javascript:window.open(\''+ ${theme.config.top.BannerRight.todayRecommendContent.todayRecommendUrl} +'\')'">
+        <div class="todayCard-info">
+            <div class="todayCard-tips"
+                 th:text="${theme.config.top.BannerRight.todayRecommendContent.todayRecommendxTitle}"></div>
+            <div class="todayCard-title"
+                 th:text="${theme.config.top.BannerRight.todayRecommendContent.todayRecommendTitle}"></div>
+        </div>
+        <div class="todayCard-cover"
+             th:style="'background:url('+ ${theme.config.top.BannerRight.todayRecommendContent.todayRecommendCover} +') no-repeat center/cover'">
+        </div>
+        <div class="banner-button-group">
+            <a class="banner-button" onclick="window.event.cancelBubble=!0;heo.hideTodayCard()">
+                <i class="haofont hao-icon-circle-plus"></i>
+                <span class="banner-button-text">更多推荐</span>
+            </a>
+        </div>
+    </div>
+
+    <style>
+        /* 桌面 + 平板：三列布局 */
+        .topGroup .recent-post-group {
+          display: grid !important;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          column-gap: 16px; /* 左右间距，固定 */
+          row-gap: 16px;    /* 默认上下间距（桌面端） */
+        }
+        
+        /* 平板端（768px ~ 1024px）：单独调上下间距 */
+        @media (max-width: 1024px) and (min-width: 768px) {
+          .topGroup .recent-post-group {
+            row-gap: 26px;  /* 平板上下间距更小 */
+            column-gap: 20px; /* 保持左右不变 */
+          }
+        }
+        
+        /* 手机端单列 */
+        @media (max-width: 767px) {
+          .topGroup .recent-post-group {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+            row-gap: 12px;  /* 手机上下间距更小 */
+            column-gap: 0;  /* 单列时不需要左右间距 */
+          }
+        }
+        
+        /* 取消主题里的宽度限制 */
+        .topGroup .recent-post-item {
+          width: auto !important;
+        }
+        
+        /* 确保推荐文章始终显示 */
+        .recent-post-group {
+          display: grid !important;
+        }
+        
+        /* 今日推荐卡片默认隐藏 */
+        .todayCard {
+          display: none !important;
+        }
+        
+        /* 当需要显示今日推荐时 */
+        .todayCard.show {
+          display: block !important;
+        }
+        </style>
+        
+        <script>
+        // 确保推荐文章始终显示
+        document.addEventListener('DOMContentLoaded', function() {
+          const recentPostGroup = document.querySelector('.recent-post-group');
+          const todayCard = document.querySelector('.todayCard');
+          
+          if (recentPostGroup) {
+            recentPostGroup.style.display = 'grid';
+          }
+          
+          if (todayCard) {
+            todayCard.style.display = 'none';
+          }
+        });
+        </script>
+        
+        
+        
+        
+
+        
+</div>
