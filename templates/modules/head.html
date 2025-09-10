@@ -117,11 +117,17 @@
             }
             const t = saveToLocal.get('theme')
 
-            const isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches
-            const isLightMode = window.matchMedia('(prefers-color-scheme: light)').matches
-            const isNotSpecified = window.matchMedia('(prefers-color-scheme: no-preference)').matches
-            const hasNoSupport = !isDarkMode && !isLightMode && !isNotSpecified
+            // 强制使用浅色主题，禁用系统主题检测
+            // const isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches
+            // const isLightMode = window.matchMedia('(prefers-color-scheme: light)').matches
+            // const isNotSpecified = window.matchMedia('(prefers-color-scheme: no-preference)').matches
+            // const hasNoSupport = !isDarkMode && !isLightMode && !isNotSpecified
 
+            // 始终激活浅色模式，忽略用户设置和系统主题
+            activateLightMode()
+            
+            // 注释掉原有的主题检测逻辑
+            /*
             if (t === undefined) {
                 if (isLightMode) activateLightMode()
                 else if (isDarkMode) activateDarkMode()
@@ -138,11 +144,13 @@
                 })
             } else if (t === 'light') activateLightMode()
             else activateDarkMode()
+            */
 
-            if("[[${theme.config.style.colorScheme}]]" === 'dark')
-                activateDarkMode()
-            if("[[${theme.config.style.colorScheme}]]" === 'light')
-                activateLightMode()
+            // 强制使用浅色主题，忽略配置设置
+            // if("[[${theme.config.style.colorScheme}]]" === 'dark')
+            //     activateDarkMode()
+            // if("[[${theme.config.style.colorScheme}]]" === 'light')
+            //     activateLightMode()
 
             const asideStatus = saveToLocal.get('aside-status')
             if (asideStatus !== undefined) {
