@@ -6,9 +6,10 @@
     <meta content="telephone=no" name="format-detection">
     <meta content="var(--heo-card-bg)" name="theme-color">
     <title th:text="${siteTitle}"></title>
-    <link rel="shortcut icon"
-          th:href="@{${#strings.isEmpty(site.favicon) ? assets_link + '/images/hao-logo.jpg' : site.favicon}}"/>
-
+    <link rel="shortcut icon" th:href="${assets_link + '/images/qiniu-logo.jpg'}" type="image/x-icon"/>
+    <link rel="icon" th:href="${assets_link + '/images/qiniu-logo.jpg'}" type="image/x-icon"/>
+    <link rel="apple-touch-icon" th:href="${assets_link + '/images/hao-logo.jpg'}"/>
+    
     <script th:src="${assets_link + '/libs/jquery/jquery.min.js'}"></script>
 
     <script th:src="${assets_link + '/js/heo.js' + theme_version}"></script>
