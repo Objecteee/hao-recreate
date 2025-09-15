@@ -115,13 +115,14 @@ var heo = {
             if (navBar) {
                 $(navBar).find(".category-bar-item").removeClass("select");
                 if ("/" == e) {
-                    // 首页：选中"首页"
-                    console.log("处理首页");
+                    // 首页：不选中"首页"
+                    console.log("处理首页 - 不添加select类");
                     var homeItem = navBar.querySelector("#category-bar-home");
-                    if (homeItem) {
-                        homeItem.classList.add("select");
-                        console.log("已为首页添加select类:", homeItem);
-                    }
+                    // 注释掉添加select类的代码，取消首页默认选中效果
+                    // if (homeItem) {
+                    //     homeItem.classList.add("select");
+                    //     console.log("已为首页添加select类:", homeItem);
+                    // }
                 } else if (/\/categories\/.*?/.test(e)) {
                     // 分类页面：选中对应的分类
                     var t = e.split("/")[2];

@@ -112,6 +112,22 @@
         .todayCard.show {
           display: block !important;
         }
+        
+        /* 修改推荐文章标题颜色 - 使用更具体的选择器确保优先级 */
+        .topGroup .recent-post-group .recent-post-item .recent-post-info .article-title {
+          color: #000000 !important; /* 默认黑色 */
+        }
+        
+        .topGroup .recent-post-group .recent-post-item:hover .recent-post-info .article-title {
+          color: #1570EF !important; /* 悬浮时蓝色 */
+        }
+        
+        /* 针对媒体查询中的样式 */
+        @media screen and (min-width: 768px) {
+          .topGroup .recent-post-group .recent-post-item:hover .recent-post-info .article-title {
+            color: #1570EF !important; /* 悬浮时蓝色 */
+          }
+        }
         </style>
         
         <script>

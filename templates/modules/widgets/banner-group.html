@@ -15,7 +15,7 @@
                         </div>
                     </div>
                     
-                    <!-- 轮播图链接 -->
+                    <!-- 轮播图链接 - 覆盖整个轮播图区域 -->
                     <a th:href="${banner.link}" class="carousel-link" th:if="${not #strings.isEmpty(banner.link)}"></a>
                 </div>
             </div>
@@ -158,8 +158,9 @@
         .carousel-content {
             color: white;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
-            z-index: 3;
+            z-index: 2;
             position: relative;
+            pointer-events: none; /* 让文字不阻止点击事件 */
         }
         
         .carousel-title h3 {
@@ -181,7 +182,10 @@
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: 2;
+            z-index: 3; /* 提高z-index确保在文字之上 */
+            text-decoration: none;
+            color: transparent;
+            display: block;
         }
         
         .carousel-indicators {

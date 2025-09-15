@@ -1573,7 +1573,7 @@ blockquote footer cite::before {
 
 #recent-posts > .recent-post-item > .recent-post-info > .article-title {
     margin-bottom: 0.3rem;
-    color: var(--text-highlight-color);
+    color: #000000; /* 默认黑色 */
     font-size: 1.4em;
     line-height: 1.4;
     transition: all 0.2s ease-in-out 0s;
@@ -1581,7 +1581,7 @@ blockquote footer cite::before {
 }
 
 #recent-posts > .recent-post-item > .recent-post-info > .article-title:hover {
-    color: rgb(48, 122, 246);
+    color: #1570EF; /* 悬浮时蓝色 */
 }
 
 #recent-posts>.recent-post-item>.recent-post-info>.article-meta-wrap {
@@ -9683,7 +9683,7 @@ span.recent-post-top-text {
     line-height: 1.4;
     margin-top: 0px;
     font-weight: bold;
-    color: var(--heo-fontcolor);
+    color: #000000; /* 默认黑色 */
     margin-bottom: 0px;
     position: absolute;
     width: 100%;
@@ -9694,7 +9694,7 @@ span.recent-post-top-text {
 
 
 #recent-posts > .recent-post-item > .recent-post-info > .article-title:hover {
-    color: var(--heo-fontcolor);
+    color: #1570EF; /* 悬浮时蓝色 */
 }
 
 @media screen and (min-width: 768px) {
@@ -9711,7 +9711,7 @@ span.recent-post-top-text {
     }
 
     #recent-posts .recent-post-item:hover .recent-post-info .article-title {
-        color: var(--heo-theme);
+        color: #1570EF; /* 悬浮时蓝色 */
     }
 }
 
@@ -19002,4 +19002,48 @@ div#equipment {
 
 #aside-content #card-toc .toc-content .toc-link:hover {
     background: var(--heo-main-op-light)
+}
+
+/* 修改导航栏项目默认颜色为黑色 - 使用最高优先级选择器 */
+html body #category-bar .category-bar-item a,
+html body [data-theme=light] #category-bar .category-bar-item a,
+html body [data-theme=dark] #category-bar .category-bar-item a {
+    color: #000000 !important; /* 默认黑色 */
+}
+
+/* 修改导航栏项目悬浮时颜色为蓝色 - 使用最高优先级选择器 */
+html body #category-bar .category-bar-item:hover a,
+html body [data-theme=light] #category-bar .category-bar-item:hover a,
+html body [data-theme=dark] #category-bar .category-bar-item:hover a {
+    background: #1570ef !important;
+    color: #ffffff !important;
+}
+
+/* 修改导航栏项目选中时颜色为蓝色 - 使用最高优先级选择器 */
+html body #category-bar .category-bar-item.select a,
+html body [data-theme=light] #category-bar .category-bar-item.select a,
+html body [data-theme=dark] #category-bar .category-bar-item.select a {
+    background: #1570ef !important;
+    color: #ffffff !important;
+}
+
+/* 额外确保默认颜色为黑色 - 使用更具体的选择器 */
+#category-bar .category-bar-item a,
+#category-bar .category-bar-item a:link,
+#category-bar .category-bar-item a:visited {
+    color: #000000 !important;
+}
+
+/* 取消首页的默认选中效果 - 强制覆盖选中状态样式 */
+#category-bar-home.select a,
+#category-bar-home a {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #000000 !important;
+}
+
+/* 确保首页悬浮时仍然有蓝色效果 */
+#category-bar-home:hover a {
+    background: #1570ef !important;
+    color: #ffffff !important;
 }
